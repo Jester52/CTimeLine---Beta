@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Reloj PWA Proporcional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&family=Share+Tech+Mono&family=Bebas+Neue&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <!--<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&family=Share+Tech+Mono&family=Bebas+Neue&display=swap" rel="stylesheet">-->  
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <nav id="main-menu" class="view">
+        <h1>Reloj PWA</h1>
+        <div class="menu-buttons">
+            <button onclick="showView('grid-view')">Iniciar</button>
+            <button onclick="showView('config-view')">Configurar</button>
+        </div>
+    </nav>
+
+    <section id="grid-view" class="view hidden">
+        <h2>Selecciona Offset</h2>
+        <div class="grid-container" id="grid-container"></div>
+        <button onclick="showView('main-menu')">Volver</button>
+    </section>
+
+    <section id="black-out" class="view hidden" onclick="revealClock()"></section>
+
+    <section id="clock-view" class="view hidden">
+        <div id="clock-display" class="clock-text">00:00</div>
+        <button class="back-btn" onclick="showView('grid-view')">✖</button>
+    </section>
+
+    <section id="config-view" class="view hidden">
+        <div class="controls">
+            <label>Fuente (Estilo Sistema):
+                <select id="font-select">
+                    <option value="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">iOS (San Francisco Style)</option>
+                    <option value="'Roboto Mono', monospace">Android (Roboto Mono)</option>
+                    <option value="'Inter', sans-serif">Android Moderno (Inter)</option>
+                    <option value="'Orbitron', sans-serif">Digital (Orbitron)</option>
+                    <option value="'Bebas Neue', sans-serif">Condensada (Bebas Neue)</option>
+                    <option value="'Share Tech Mono', monospace">Terminal (Share Tech)</option>
+                    <option value="'Open Sans', sans-serif">Limpia (Open Sans)</option>
+                    <option value="'Lato', sans-serif">Elegante (Lato)</option>
+                </select>
+            </label>
+            <label>Tamaño (Escala %): <input type="range" id="size-range" min="5" max="60"></label>
+            
+            <label>Formato de Hora:
+                <select id="hour-format">
+                    <option value="24">24 Horas</option>
+                    <option value="12">12 Horas (AM/PM)</option>
+                </select>
+            </label>
+
+            <label>Modo de Retroceso:
+                <select id="reset-mode">
+                    <option value="instant">De golpe (Inmediato)</option>
+                    <option value="slow">Lento (Minuto a minuto)</option>
+                </select>
+            </label>
+            
+            <label style="display: flex; align-items: center; gap: 8px;">
+                <input type="checkbox" id="bold-check"> <b>Negrita (Bold)</b>
+            </label>
+            <label>Fondo: <input type="file" id="bg-input" accept="image/*"></label>
+        </div>
+        <div class="preview-wrapper">
+            <div id="previewArea" class="mobile-preview">
+                <div id="preview-clock" class="clock-text">12:00</div>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="save-btn" onclick="saveConfig()">Guardar Cambios</button>
+            <button onclick="showView('main-menu')">Cancelar</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
